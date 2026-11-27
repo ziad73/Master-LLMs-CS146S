@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CS146S: Week-by-Week Study Path</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f14;
+  --surface: #161920;
+  --border: #252932;
+  --accent: #4f8ef7;
+  --accent-dim: rgba(79,142,247,0.12);
+  --text: #e8eaf0;
+  --muted: #6b7280;
+  --week-done: #22c55e;
+  --tag-bg: #1e2330;
+  --tag-text: #94a3b8;
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'Inter', sans-serif;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f7f8fc;
+    --surface: #ffffff;
+    --border: #e2e6f0;
+    --accent: #2563eb;
+    --accent-dim: rgba(37,99,235,0.08);
+    --text: #111827;
+    --muted: #6b7280;
+    --tag-bg: #f0f4ff;
+    --tag-text: #4b5563;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-padding-top: 72px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* NAV */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+
+.nav-brand {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+}
+
+.nav-links a {
+  font-size: 12px;
+  font-family: var(--mono);
+  color: var(--muted);
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 4px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+/* HERO */
+.hero {
+  padding: 60px 24px 48px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+
+.hero h1 span {
+  color: var(--accent);
+}
+
+.hero-desc {
+  color: var(--muted);
+  max-width: 56ch;
+  font-size: 15px;
+  margin-bottom: 28px;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.meta-chip {
+  font-family: var(--mono);
+  font-size: 11px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 10px;
+  color: var(--tag-text);
+}
+
+/* PROGRESS BAR */
+.progress-wrap {
+  max-width: 820px;
+  margin: 0 auto 48px;
+  padding: 0 24px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.progress-track {
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.6s ease;
+}
+
+/* WEEKS */
+.weeks {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.week-block {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.week-block.open {
+  border-color: var(--accent);
+}
+
+.week-block.done .week-header {
+  opacity: 0.65;
+}
+
+.week-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  cursor: pointer;
+  background: var(--surface);
+  user-select: none;
+  transition: background 0.15s;
+}
+
+.week-header:hover {
+  background: var(--accent-dim);
+}
+
+.week-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  min-width: 56px;
+  letter-spacing: 0.06em;
+}
+
+.week-title {
+  flex: 1;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.week-dates {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.check-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s, background 0.2s;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.check-btn svg {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.week-block.done .check-btn {
+  border-color: var(--week-done);
+  background: var(--week-done);
+}
+
+.week-block.done .check-btn svg {
+  opacity: 1;
+}
+
+.chevron {
+  font-size: 12px;
+  color: var(--muted);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.week-block.open .chevron {
+  transform: rotate(90deg);
+}
+
+.week-body {
+  display: none;
+  padding: 20px 20px 24px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.week-block.open .week-body {
+  display: block;
+}
+
+.section-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+  margin-top: 20px;
+}
+
+.section-label:first-child {
+  margin-top: 0;
+}
+
+.focus-box {
+  background: var(--accent-dim);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 4px;
+  line-height: 1.5;
+}
+
+.resource-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.resource-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  background: var(--tag-bg);
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.r-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.r-content { flex: 1; }
+
+.r-title {
+  font-weight: 500;
+  color: var(--text);
+  display: block;
+}
+
+.r-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+  display: block;
+}
+
+.r-content a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 11px;
+  font-family: var(--mono);
+}
+
+.r-content a:hover { text-decoration: underline; }
+
+.tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-radius: 3px;
+  padding: 1px 6px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.action-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.btn-primary {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 8px 16px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-secondary {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 8px 16px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-secondary:hover { color: var(--text); border-color: var(--muted); }
+
+/* OFFICIAL MATERIALS STRIP */
+.official-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  background: rgba(79,142,247,0.07);
+  border: 1px solid rgba(79,142,247,0.22);
+  border-radius: 7px;
+}
+
+.official-strip-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  width: 100%;
+  margin-bottom: 4px;
+}
+
+.official-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  text-decoration: none;
+  background: var(--accent-dim);
+  border: 1px solid rgba(79,142,247,0.25);
+  border-radius: 4px;
+  padding: 4px 10px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.official-link:hover {
+  background: rgba(79,142,247,0.22);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+@media (prefers-color-scheme: light) {
+  .official-strip {
+    background: rgba(37,99,235,0.05);
+    border-color: rgba(37,99,235,0.2);
+  }
+  .official-link {
+    background: rgba(37,99,235,0.08);
+    border-color: rgba(37,99,235,0.2);
+  }
+  .official-link:hover {
+    background: rgba(37,99,235,0.16);
+    border-color: #2563eb;
+  }
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 32px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+  .week-dates { display: none; }
+  .hero { padding: 40px 16px 32px; }
+  .weeks, .progress-wrap { padding-left: 16px; padding-right: 16px; }
+  .top-nav { padding: 0 16px; }
+  .nav-links a { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <span class="nav-brand">CS146S / Fall 2026</span>
+  <div class="nav-links">
+    <a href="https://themodernsoftware.dev" target="_blank">Course Site ↗</a>
+    <a href="https://themodernsoftware.dev/syllabus" target="_blank">Syllabus ↗</a>
+    <a href="https://github.com/mihail911/modern-software-dev-assignments" target="_blank">Assignments ↗</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow">Stanford University · Sep 22 – Dec 3, 2026</div>
+  <h1>Your <span>week-by-week</span> path through CS146S</h1>
+  <p class="hero-desc">One topic at a time. Only the most essential resources. Mark each week done as you go.</p>
+  <div class="meta-row">
+    <span class="meta-chip">10 weeks</span>
+    <span class="meta-chip">Instructor: Mihail Eric</span>
+    <span class="meta-chip">Python 3.12 + Poetry</span>
+    <span class="meta-chip">Free & public</span>
+  </div>
+</section>
+
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span>Progress</span>
+    <span id="progress-text">0 / 10 weeks</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+</div>
+
+<div class="weeks" id="weeks-container">
+
+  <!-- WEEK 1 -->
+  <div class="week-block" id="week-1">
+    <div class="week-header" onclick="toggleWeek('week-1')">
+      <span class="week-num">WK 01</span>
+      <span class="week-title">LLM Fundamentals & Building a Coding Agent from Scratch</span>
+      <span class="week-dates">Sep 22–26</span>
+      <button class="check-btn" onclick="toggleDone(event,'week-1')" title="Mark done">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="chevron">›</span>
+    </div>
+    <div class="week-body">
+      <div class="official-strip">
+        <span class="official-strip-label">📂 Official course materials</span>
+        <a class="official-link" href="https://themodernsoftware.dev/slides/week1" target="_blank">📊 Slides</a>
+        <a class="official-link" href="https://themodernsoftware.dev/readings/week1" target="_blank">📄 Readings</a>
+        <a class="official-link" href="https://themodernsoftware.dev/syllabus#week1" target="_blank">🗓 Syllabus</a>
+        <a class="official-link" href="https://github.com/mihail911/modern-software-dev-assignments" target="_blank">💾 Assignment repo</a>
+      </div>
+
+      <div class="section-label">Goal this week</div>
+      <div class="focus-box">Build the 200-line coding agent. Everything else in the course assumes you've done this — it makes the rest concrete instead of abstract.</div>
+
+      <div class="section-label">Start here — read/watch first</div>
+      <ul class="resource-list">
+        <li>
+          <span class="r-icon">📖</span>
+          <div class="r-content">
+            <span class="r-title">The Emperor Has No Clothes — Build Claude Code in ~200 Lines</span>
+            <span class="r-meta">By Mihail Eric himself. The core Week 1 exercise.</span>
+            <a href="https://www.mihaileric.com/The-Emperor-Has-No-Clothes/" target="_blank">mihaileric.com ↗</a>
+          </div>
+          <span class="tag">CORE</span>
+        </li>
+        <li>
+          <span class="r-icon">📖</span>
+          <div class="r-content">
+            <span class="r-title">Anthropic: Building Effective Agents</span>
+            <span class="r-meta">Official conceptual foundation for the agent loop.</span>
+            <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank">anthropic.com ↗</a>
+          </div>
+          <span class="tag">CORE</span>
+        </li>
+      </ul>
+
+      <div class="section-label">Then do — hands-on</div>
+      <ul class="resource-list">
+        <li>
+          <span class="r-icon">💻</span>
+          <div class="r-content">
+            <span class="r-title">Build a Coding Agent in Python: Step-by-Step Tutorial</span>
+            <a href="https://sidbharath.com/blog/build-a-coding-agent-python-tutorial/" target="_blank">sidbharath.com ↗</a>
+          </div>
+        </li>
+        <li>
+          <span class="r-icon">💻</span>
+          <div class="r-content">
+            <span class="r-title">CodeCrafters: Build Claude Code in Python (challenge)</span>
+            <a href="https://github.com/BuildWithAbid/codecrafters-claude-code-python" target="_blank">GitHub ↗</a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="section-label">If you need the LLM internals first</div>
+      <ul class="resource-list">
+        <li>
+          <span class="r-icon">🎥</span>
+          <div class="r-content">
+            <span class="r-title">Andrej Karpathy — "Let's build GPT from scratch"</span>
+            <span class="r-meta">Watch this before the 200-line exercise if the internals feel like a black box.</span>
+            <a href="https://www.youtube.com/watch?v=kCc8FmEb1nY" target="_blank">YouTube ↗</a>
+          </div>
+        </li>
+        <li>
+          <span class="r-icon">🎥</span>
+          <div class="r-content">
+            <span class="r-title">DeepLearning.AI — AI Agents in LangGraph (free to audit)</span>
+            <span class="r-meta">Agent loop + tool-calling mechanics before getting opinionated about frameworks.</span>
+            <a href="https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/" target="_blank">deeplearning.ai ↗</a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="action-row">
+        <a class="btn-primary" href="https://github.com/mihail911/modern-software-dev-assignments" target="_blank">Open Assignment Repo</a>
+        <a class="btn-secondary" href="https://themodernsoftware.dev" target="_blank">Course Site</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 2 -->
+  <div class="week-block" id="week-2">
+    <div class="week-header" onclick="toggleWeek('week-2')">
+      <span class="week-num">WK 02</span>
+      <span class="week-title">Advanced Prompting & Spec-Driven Development</span>
+      <span class="week-dates">Sep 29–Oct 3</span>
+      <button class="check-btn" onclick="toggleDone(event,'week-2')" title="Mark done">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="chevron">›</span>
+    </div>
+    <div class="week-body">
+      <div class="official-strip">
+        <span class="official-strip-label">📂 Official course materials</span>
+        <a class="official-link" href="https://themodernsoftware.dev/slides/week2" target="_blank">📊 Slides</a>
+        <a class="official-link" href="https://themodernsoftware.dev/readings/week2" target="_blank">📄 Readings</a>
+        <a class="official-link" href="https://themodernsoftware.dev/syllabus#week2" target="_blank">🗓 Syllabus</a>
+        <a class="official-link" href="https://github.com/mihail911/modern-software-dev-assignments" target="_blank">💾 Assignment repo</a>
+      </div>
+
+      <div class="section-label">Goal this week</div>
+      <div class="focus-box">Learn to write specs and prompts that an agent can actually execute — not vague instructions, but structured intent.</div>
+
+      <div class="section-label">Prompting — read first</div>
+      <ul class="resource-list">
+        <li>
+          <span class="r-icon">📖</span>
+          <div class="r-content">
+            <span class="r-title">Anthropic Prompt Engineering Course (official, free)</span>
+            <span class="r-meta">System prompts, few-shot, chain-of-thought. Most directly applicable.</span>
+            <a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank">docs.anthropic.com ↗</a>
+          </div>
+          <span class="tag">CORE</span>
+        </li>
+        <li>
+          <span class="r-icon">📖</span>
+          <div class="r-content">
+            <span class="r-title">Spec-Driven Development — The Four-Phase Workflow</span>
+            <a href="https://www.shiplight.ai/blog/spec-driven-development-ai-coding-agents" target="_blank">shiplight.ai ↗</a>
+          </div>
+          <span class="tag">CORE</span>
+        </li>
+      </ul>
+
+      <div class="section-label">Go deeper</div>
+      <ul class="resource-list">
+        <li>
+          <span class="r-icon">📖</span>
+          <div class="r-content">
+            <span class="r-title">SDD: The Definitive 2026 Guide</span>
+            <a href="https://www.thebcms.com/blog/spec-driven-development/" target="_blank">thebcms.com ↗</a>
+          </div>
+        </li>
+        <li>
+          <span class="r-icon">📖</span>
+          <div class="r-content">
+            <span class="r-title">JetBrains: Spec-Driven Approach for Coding with AI</span>
+            <a href="https://blog.jetbrains.com/junie/2025/10/how-to-use-a-spec-driven-approach-for-coding-with-ai/" target="_blank">jetbrains.com ↗</a>
+          </div>
+        </li>
+        <li>
+          <span class="r-icon">🎥</span>
+          <div class="r-content">
+            <span class="r-title">DeepLearning.AI — ChatGPT Prompt Engineering for Developers (free)</span>
+            <span class="r-meta">Clearest intro to system/user prompt design.</span>
+            <a href="https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/" target="_blank">deeplearning.ai ↗</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- WEEK 3 -->
+  <div class="week-block" id="week-3">
+    <div class="week-header" onclick="toggleWeek('week-3')">
+      <span class="week-num">WK 03</span>
+      <span class="week-title">MCP & Tool Calling</span>
+      <span class="week-dates">Oct 6–10</span>
+      <button class="check-btn" onclick="toggleDone(event,'week-3')" title="Mark done">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="chevron">›</span>
+    </div>
+    <div class="week-body">
+      <div class="official-strip">
+        <span class="official-strip-label">📂 Official course materials</span>
+        <a class="official-link" href="https://themodernsoftware.dev/slides/week3" target="_blank">📊 Slides</a>
+        <a class="official-link" href="https://themodernsoftware.dev/readings/week3" target="_blank">📄 Readings</a>
+        <a class="official-link" href="https://themodernsoftware.dev/syllabus#week3" target="_blank">🗓 Syllabus</a>
+        <a class="official-link" href="https://github.com/mihail911/modern-software-dev-assignments" target="_blank">💾 Assignment repo</a>
+      </div>
+
+      <div class="section-label">Goal this week</div>
+      <div class="focus-box">Understand MCP deeply — it underpins how agents use tools throughout the rest of the course. Read the original announcement, then build a server.</div>
+
+      <div class="section-label">Read first</div>
+      <ul class="resource-list">
+        <li>
+          <span class="r-icon">📖</span>
+          <div class="r-content">
+            <span class="r-title">Anthropic: Introducing the Model Context Protocol</span>
+            <span class="r-meta">The original announcement — start here for first principles.</span>
+            <a href="https://www.anthropic.com/news/model-context-protocol" target="_blank">anthropic.com ↗</a>
+          </div>
+          <span class="tag">CORE</span>
+        </li>
+        <li>
+          <span class="r-icon">📖</span>
+          <div class="r-content">
+            <span class="r-title">Anthropic: Code Execution with MCP</span>
+            <span class="r-meta">Building more efficient agents — directly relevant to assignments.</span>
+            <a href="https://www.anthropic.com/engineering/code-execution-with-mcp" target="_blank">anthropic.com ↗</a>
+          </div>
+          <span class="tag">CORE</span>
+        </li>
+        <li>
+          <span class="r-icon">📖</span>
+          <div class="r-content">
+            <span class="r-title">MCP in 2026: Complete Guide for Engineering Teams</span>
+            <a href="https://jacar.es/en/mcp-model-context-protocol-in-2026-the-complete-guide-for-engineering-teams/" target="_blank">jacar.es ↗</a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="section-label">Watch & build</div>
+      <ul class="resource-list">
+        <li>
+          <span class="r-icon">🎥</span>
+          <div class="r-content">
+            <span class="r-title">Fireship — "Model Context Protocol in 100 Seconds"</span>
+            <span class="r-meta">Fast conceptual overview. Watch this first.</span>
+            <a href="https://www.youtube.com/watch?v=eur8dUO_mvI" target="_blank">YouTube ↗</a>
+          </div>
+        </li>
+        <li>
+          <span class="r-icon">🎥</span>
+          <div class="r-content">
+            <span class="r-title">Dave Ebbelaar — MCP Server in Python series</span>
+            <span class="r-meta">Zero to working MCP server. Search "Dave Ebbelaar MCP" on YouTube.</span>
+            <a href="https://www.youtube.com" target="_blank">YouTube ↗</a>
+          </div>
+        </li>
+        <li>
+          <span class="r-icon">💻</span>
+          <div class="r-content">
+            <span class="r-title">MCP for Beginners (open-source curriculum, Python/TS/Java)</span>
+            <a href="https://github.com/ugostack/mcp-for-beginners" target="_blank">GitHub ↗</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- WEEK 4 -->
+  <div class="week-block" id="week-4">
+    <div class="week-header" onclick="toggleWeek('week-4')">
+      <span class="week-num">WK 04</span>
+      <span class="week-title">Agent Skills</span>
+      <span class="week-dates">Oct 13–17</span>
+      <button class="check-btn" onclick="toggleDone(event,'week-4')" title="Mark done">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="chevron">›</span>
+    </div>
+    <div class="week-body">
+      <div class="official-strip">
+        <span class="official-strip-label">📂 Official course materials</span>
+        <a class="official-link" href="https://themodernsoftware.dev/slides/week4" target="_blank">📊 Slides</a>
+        <a class="official-link" href="https://themodernsoftware.dev/readings/week4" target="_blank">📄 Readings</a>
+        <a class="official-link" href="https://themodernsoftware.dev/syllabus#week4" target="_blank">🗓 Syllabus</a>
+        <a class="official-link" href="https://github.com/mihail911/modern-software-dev-assignments" target="_blank">💾 Assignment repo</a>
+      </div>
+
+      <div class="section-label">Goal this week</div>
+      <div class="focus-box">Read the Anthropic Skills post, then write a real SKILL.md for one of your own projects. Don't just read about it — make one.</div>
+
+      <div class="section-label">Read first</div>
+      <ul class="resource-list">
+        <li>
+          <span class="r-icon">📖</span>
+          <div class="r-content">
+            <span class="r-title">Anthropic: Equipping Agents for the Real World with Agent Skills</span>
+            <span class="r-meta">Original design rationale. The primary source for this week.</span>
+            <a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills" target="_blank">anthropic.com ↗</a>
+          </div>
+          <span class="tag">CORE</span>
+        </li>
+        <li>
+          <span class="r-icon">📖</span>
+          <div class="r-content">
+            <span class="r-title">Claude Platform Docs: Agent Skills Overview</span>
+            <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank">platform.claude.com ↗</a>
+          </div>
+          <span class="tag">CORE</span>
+        </li>
+      </ul>
+
+      <div class="section-label">Watch & explore</div>
+      <ul class="resource-list">
+        <li>
+          <span class="r-icon">🎥</span>
+          <div class="r-content">
+            <span class="r-title">Anthropic Claude Code tutorial videos</span>
+            <span class="r-meta">Official walkthroughs of CLAUDE.md, hooks, subagents, and skills.</span>
+            <a href="https://www.youtube.com/@anthropic-ai" target="_blank">YouTube ↗</a>
+          </div>
+        </li>
+        <li>
+          <span class="r-icon">💻</span>
+          <div class="r-content">
+            <span class="r-title">Awesome Claude Skills (curated examples)</span>
+            <a href="https://github.com/travisvn/awesome-claude-skills" target="_blank">GitHub ↗</a>
+          </div>
+        </li>
+        <li>
+          <span class="r-icon">🎥</span>
+          <div class="r-content">
+            <span class="r-title">DeepLearning.AI — Multi AI Agent Systems with crewAI</span>
+            <span class="r-meta">Good mental model for orchestration and agent roles.</span>
+            <a href="https://www.deeplearning.ai/short-courses/multi-ai-agent-systems-with-crewai/" target="_blank">deeplearning.ai ↗</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- WEEK 5 -->
+  <div class="week-block" id="week-5">
+    <div class="week-header" onclick="toggleWeek('week-5')">
+      <span class="week-num">WK 05</span>
+      <span class="week-title">Repo Readiness, Hooks & Context Engineering</span>
+      <span class="week-dates">Oct 20–24</span>
+      <button class="check-btn" onclick="toggleDone(event,'week-5')" title="Mark done">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="chevron">›</span>
+    </div>
+    <div class="week-body">
+      <div class="official-strip">
+        <span class="official-strip-label">📂 Official course materials</span>
+        <a class="official-link" href="https://themodernsoftware.dev/slides/week5" target="_blank">📊 Slides</a>
+        <a class="official-link" href="https://themodernsoftware.dev/readings/week5" target="_blank">📄 Readings</a>
+        <a class="official-link" href="https://themodernsoftware.dev/syllabus#week5" target="_blank">🗓 Syllabus</a>
+        <a class="official-link" href="https://github.com/mihail911/modern-software-dev-assignments" target="_blank">💾 Assignment repo</a>
+      </div>
+
+      <div class="section-label">Goal this week</div>
+      <div class="focus-box">Make a real codebase agent-ready. Write a CLAUDE.md, understand hooks, understand what context failure looks like — these underpin Weeks 2–5 together.</div>
+
+      <div class="section-label">Context engineering — read back-to-back with MCP</div>
+      <ul class="resource-list">
+        <li>
+          <span class="r-icon">📖</span>
+          <div class="r-content">
+            <span class="r-title">Anthropic: Effective Context Engineering for AI Agents</span>
+            <span class="r-meta">Primary source. The blog posts ARE the state of the art here.</span>
+            <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank">anthropic.com ↗</a>
+          </div>
+          <span class="tag">CORE</span>
+        </li>
+        <li>
+          <span class="r-icon">📖</span>
+          <div class="r-content">
+            <span class="r-title">Manus: Context Engineering for AI Agents — Lessons from Building Manus</span>
+            <a href="https://manus.im/blog" target="_blank">manus.im ↗</a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="section-label">Repo readiness</div>
+      <ul class="resource-list">
+        <li>
+          <span class="r-icon">📖</span>
+          <div class="r-content">
+            <span class="r-title">Writing a good CLAUDE.md</span>
+            <a href="https://github.com/walkinglabs/awesome-harness-engineering/wiki" target="_blank">GitHub Wiki ↗</a>
+          </div>
+          <span class="tag">CORE</span>
+        </li>
+        <li>
+          <span class="r-icon">💻</span>
+          <div class="r-content">
+            <span class="r-title">context-forge — bootstraps CLAUDE.md, AGENTS.md, skills, rules into a repo</span>
+            <a href="https://github.com/glowElephant/context-forge" target="_blank">GitHub ↗</a>
+          </div>
+        </li>
+        <li>
+          <span class="r-icon">📖</span>
+          <div class="r-content">
+            <span class="r-title">HubSpot: Foundations for Building with AI (AGENTS.md/CLAUDE.md patterns)</span>
+            <a href="https://developers.hubspot.com/docs/build-with-ai/foundations.md" target="_blank">developers.hubspot.com ↗</a>
+          </div>
+        </li>
+        <li>
+          <span class="r-icon">💻</span>
+          <div class="r-content">
+            <span class="r-title">Awesome Harness Engineering (context, memory, evals)</span>
+            <a href="https://github.com/walkinglabs/awesome-harness-engineering/wiki" target="_blank">GitHub ↗</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- WEEK 6 -->
+  <div class="week-block" id="week-6">
+    <div class="week-header" onclick="toggleWeek('week-6')">
+      <span class="week-num">WK 06</span>
+      <span class="week-title">Subagents & Agentic Code Review</span>
+      <span class="week-dates">Oct 27–31</span>
+      <button class="check-btn" onclick="toggleDone(event,'week-6')" title="Mark done">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="chevron">›</span>
+    </div>
+    <div class="week-body">
+      <div class="official-strip">
+        <span class="official-strip-label">📂 Official course materials</span>
+        <a class="official-link" href="https://themodernsoftware.dev/slides/week6" target="_blank">📊 Slides</a>
+        <a class="official-link" href="https://themodernsoftware.dev/readings/week6" target="_blank">📄 Readings</a>
+        <a class="official-link" href="https://themodernsoftware.dev/syllabus#week6" target="_blank">🗓 Syllabus</a>
+        <a class="official-link" href="https://github.com/mihail911/modern-software-dev-assignments" target="_blank">💾 Assignment repo</a>
+      </div>
+
+      <div class="section-label">Goal this week</div>
+      <div class="focus-box">Run agentic code review on a real PR in your own repo. Use Graphite or the Semgrep security review skill — don't just read about it.</div>
+
+      <ul class="resource-list">
+        <li>
+          <span class="r-icon">📖</span>
+          <div class="r-content">
+            <span class="r-title">Graphite: Privacy & Security Using AI Coding Tools (case study)</span>
+            <a href="https://graphite.com/guides/privacy-security-ai-coding-tools" target="_blank">graphite.com ↗</a>
+          </div>
+          <span class="tag">CORE</span>
+        </li>
+        <li>
+          <span class="r-icon">💻</span>
+          <div class="r-content">
+            <span class="r-title">opencode-config — example reviewer/analyst subagent setup</span>
+            <a href="https://github.com/gotar/opencode-config" target="_blank">GitHub ↗</a>
+          </div>
+        </li>
+        <li>
+          <span class="r-icon">📖</span>
+          <div class="r-content">
+            <span class="r-title">Best GitHub Repos to Secure AI-Generated Code (Semgrep, Cloudflare, etc.)</span>
+            <a href="https://medium.com/data-science-in-your-pocket/best-github-repositories-to-secure-ai-generated-code-3047c2e79b29" target="_blank">medium.com ↗</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- WEEK 7 -->
+  <div class="week-block" id="week-7">
+    <div class="week-header" onclick="toggleWeek('week-7')">
+      <span class="week-num">WK 07</span>
+      <span class="week-title">AI Codebase Security</span>
+      <span class="week-dates">Nov 3–7</span>
+      <button class="check-btn" onclick="toggleDone(event,'week-7')" title="Mark done">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="chevron">›</span>
+    </div>
+    <div class="week-body">
+      <div class="official-strip">
+        <span class="official-strip-label">📂 Official course materials</span>
+        <a class="official-link" href="https://themodernsoftware.dev/slides/week7" target="_blank">📊 Slides</a>
+        <a class="official-link" href="https://themodernsoftware.dev/readings/week7" target="_blank">📄 Readings</a>
+        <a class="official-link" href="https://themodernsoftware.dev/syllabus#week7" target="_blank">🗓 Syllabus</a>
+        <a class="official-link" href="https://github.com/mihail911/modern-software-dev-assignments" target="_blank">💾 Assignment repo</a>
+      </div>
+
+      <div class="section-label">Goal this week</div>
+      <div class="focus-box">Pair the security checklist with Semgrep/Guardian on an actual PR. The OWASP LLM01–LLM10 list is now the standard threat taxonomy — learn it.</div>
+
+      <div class="section-label">Read first</div>
+      <ul class="resource-list">
+        <li>
+          <span class="r-icon">📖</span>
+          <div class="r-content">
+            <span class="r-title">AI Coding Tools Security Risks 2026 (checklist: review process, red flags, SAST)</span>
+            <a href="https://www.aimagicx.com/blog/ai-coding-security-risks-agentic-development-2026" target="_blank">aimagicx.com ↗</a>
+          </div>
+          <span class="tag">CORE</span>
+        </li>
+        <li>
+          <span class="r-icon">📖</span>
+          <div class="r-content">
+            <span class="r-title">LBNL: AI Agentic Security Review (includes drop-in security SKILL.md)</span>
+            <a href="https://cborg.lbl.gov/security_ai_agentic/" target="_blank">lbl.gov ↗</a>
+          </div>
+          <span class="tag">CORE</span>
+        </li>
+        <li>
+          <span class="r-icon">📖</span>
+          <div class="r-content">
+            <span class="r-title">AI-Generated Code Security: SAST & Policy Guide</span>
+            <a href="https://appsecsanta.com/ai-security-tools/ai-code-security" target="_blank">appsecsanta.com ↗</a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="section-label">Tools to use</div>
+      <ul class="resource-list">
+        <li>
+          <span class="r-icon">🔧</span>
+          <div class="r-content">
+            <span class="r-title">Semgrep: Agentic AppSec Platform</span>
+            <a href="https://semgrep.dev/solutions/agentic-code-security/" target="_blank">semgrep.dev ↗</a>
+          </div>
+        </li>
+        <li>
+          <span class="r-icon">🔧</span>
+          <div class="r-content">
+            <span class="r-title">Semgrep Guardian (blocks malicious deps, hardcoded secrets at generation time)</span>
+            <a href="https://semgrep.dev/products/semgrep-guardian/" target="_blank">semgrep.dev ↗</a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="section-label">Watch</div>
+      <ul class="resource-list">
+        <li>
+          <span class="r-icon">🎥</span>
+          <div class="r-content">
+            <span class="r-title">OWASP Top 10 for LLM Applications — recorded talks</span>
+            <span class="r-meta">LLM01–LLM10 is the standard threat taxonomy. Multiple conference sessions.</span>
+            <a href="https://www.youtube.com/@OWASPGLOBAL" target="_blank">YouTube ↗</a>
+          </div>
+        </li>
+        <li>
+          <span class="r-icon">🎥</span>
+          <div class="r-content">
+            <span class="r-title">Snyk — "Security for AI-Generated Code" webinar recordings</span>
+            <a href="https://www.youtube.com/@snyksec" target="_blank">YouTube ↗</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- WEEK 8 -->
+  <div class="week-block" id="week-8">
+    <div class="week-header" onclick="toggleWeek('week-8')">
+      <span class="week-num">WK 08</span>
+      <span class="week-title">Parallelizing Background Agents</span>
+      <span class="week-dates">Nov 10–14</span>
+      <button class="check-btn" onclick="toggleDone(event,'week-8')" title="Mark done">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="chevron">›</span>
+    </div>
+    <div class="week-body">
+      <div class="official-strip">
+        <span class="official-strip-label">📂 Official course materials</span>
+        <a class="official-link" href="https://themodernsoftware.dev/slides/week8" target="_blank">📊 Slides</a>
+        <a class="official-link" href="https://themodernsoftware.dev/readings/week8" target="_blank">📄 Readings</a>
+        <a class="official-link" href="https://themodernsoftware.dev/syllabus#week8" target="_blank">🗓 Syllabus</a>
+        <a class="official-link" href="https://github.com/mihail911/modern-software-dev-assignments" target="_blank">💾 Assignment repo</a>
+      </div>
+
+      <div class="section-label">Goal this week</div>
+      <div class="focus-box">Run agents in parallel using isolated git worktrees. The Factory Factory repo is a direct hands-on demonstration.</div>
+
+      <ul class="resource-list">
+        <li>
+          <span class="r-icon">💻</span>
+          <div class="r-content">
+            <span class="r-title">Factory Factory — run Claude Code + Codex in parallel, isolated git worktrees</span>
+            <a href="https://github.com/purplefish-ai/factory-factory" target="_blank">GitHub ↗</a>
+          </div>
+          <span class="tag">CORE</span>
+        </li>
+        <li>
+          <span class="r-icon">💻</span>
+          <div class="r-content">
+            <span class="r-title">Awesome Software Factories (40+ orchestration/parallel-agent tools)</span>
+            <a href="https://github.com/czuli/awesome-software-factories" target="_blank">GitHub ↗</a>
+          </div>
+        </li>
+        <li>
+          <span class="r-icon">💻</span>
+          <div class="r-content">
+            <span class="r-title">Awesome Coding AI (taxonomy: CLI / background / app-builder / GUI agents)</span>
+            <a href="https://github.com/ohong/awesome-coding-ai" target="_blank">GitHub ↗</a>
+          </div>
+        </li>
+        <li>
+          <span class="r-icon">🎥</span>
+          <div class="r-content">
+            <span class="r-title">DeepLearning.AI — Practical Multi AI Agents with crewAI</span>
+            <span class="r-meta">Parallelism, async patterns, multi-agent coordination.</span>
+            <a href="https://www.deeplearning.ai/short-courses/practical-multi-ai-agents-and-advanced-use-cases-with-crewai/" target="_blank">deeplearning.ai ↗</a>
+          </div>
+        </li>
+        <li>
+          <span class="r-icon">🎥</span>
+          <div class="r-content">
+            <span class="r-title">Latent Space podcast — software factory episodes</span>
+            <span class="r-meta">Swyx & Alessio interview practitioners building real parallel-agent pipelines.</span>
+            <a href="https://www.youtube.com/@LatentSpacePod" target="_blank">YouTube ↗</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- WEEK 9-10 -->
+  <div class="week-block" id="week-9">
+    <div class="week-header" onclick="toggleWeek('week-9')">
+      <span class="week-num">WK 09–10</span>
+      <span class="week-title">The Software Factory & the Future of Software Engineering</span>
+      <span class="week-dates">Nov 17–Dec 3</span>
+      <button class="check-btn" onclick="toggleDone(event,'week-9')" title="Mark done">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="chevron">›</span>
+    </div>
+    <div class="week-body">
+      <div class="official-strip">
+        <span class="official-strip-label">📂 Official course materials</span>
+        <a class="official-link" href="https://themodernsoftware.dev/slides/week9" target="_blank">📊 Slides (Wk 9)</a>
+        <a class="official-link" href="https://themodernsoftware.dev/slides/week10" target="_blank">📊 Slides (Wk 10)</a>
+        <a class="official-link" href="https://themodernsoftware.dev/readings/week9" target="_blank">📄 Readings (Wk 9)</a>
+        <a class="official-link" href="https://themodernsoftware.dev/readings/week10" target="_blank">📄 Readings (Wk 10)</a>
+        <a class="official-link" href="https://themodernsoftware.dev/syllabus#week9" target="_blank">🗓 Syllabus</a>
+        <a class="official-link" href="https://github.com/mihail911/modern-software-dev-assignments" target="_blank">💾 Assignment repo</a>
+      </div>
+
+      <div class="section-label">Goal this week</div>
+      <div class="focus-box">Skim these last. They assume everything above and are more "future of the field" than skill-building. Best enjoyed after you've shipped something with an agent.</div>
+
+      <ul class="resource-list">
+        <li>
+          <span class="r-icon">📖</span>
+          <div class="r-content">
+            <span class="r-title">How to Build an AI Software Factory: Agents That Open, Review & Merge PRs</span>
+            <span class="r-meta">The five stages every software factory shares.</span>
+            <a href="https://www.firecrawl.dev/blog/ai-software-factory" target="_blank">firecrawl.dev ↗</a>
+          </div>
+          <span class="tag">CORE</span>
+        </li>
+        <li>
+          <span class="r-icon">📖</span>
+          <div class="r-content">
+            <span class="r-title">Awesome Software Factories wiki (broader taxonomy incl. "dark factories")</span>
+            <a href="https://github.com/Ghosts/awesome-software-factories" target="_blank">GitHub ↗</a>
+          </div>
+        </li>
+        <li>
+          <span class="r-icon">🎥</span>
+          <div class="r-content">
+            <span class="r-title">Latent Space — "The Future of Software Engineering"</span>
+            <span class="r-meta">Dark factories, the end of the ticket, what SWE roles look like. Watch after the readings.</span>
+            <a href="https://www.youtube.com/@LatentSpacePod" target="_blank">YouTube ↗</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  CS146S resources compiled from themodernsoftware.dev and community guides · Course runs Sep 22 – Dec 3, 2026
+</footer>
+
+<script>
+  function toggleWeek(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+  }
+
+  function toggleDone(e, id) {
+    e.stopPropagation();
+    const el = document.getElementById(id);
+    el.classList.toggle('done');
+    updateProgress();
+    saveState();
+  }
+
+  function updateProgress() {
+    const weeks = document.querySelectorAll('.week-block');
+    const done = document.querySelectorAll('.week-block.done').length;
+    const total = weeks.length;
+    document.getElementById('progress-text').textContent = `${done} / ${total} weeks`;
+    document.getElementById('progress-fill').style.width = `${(done / total) * 100}%`;
+  }
+
+  function saveState() {
+    try {
+      const state = {};
+      document.querySelectorAll('.week-block').forEach(w => {
+        state[w.id] = { done: w.classList.contains('done'), open: w.classList.contains('open') };
+      });
+      localStorage.setItem('cs146s-progress', JSON.stringify(state));
+    } catch(e) {}
+  }
+
+  function loadState() {
+    try {
+      const saved = localStorage.getItem('cs146s-progress');
+      if (!saved) return;
+      const state = JSON.parse(saved);
+      Object.entries(state).forEach(([id, s]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (s.done) el.classList.add('done');
+        if (s.open) el.classList.add('open');
+      });
+    } catch(e) {}
+    updateProgress();
+  }
+
+  loadState();
+  updateProgress();
+</script>
+
+</body>
+</html>
